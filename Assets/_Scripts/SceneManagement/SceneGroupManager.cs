@@ -75,6 +75,24 @@ namespace Turtinia.SceneManagement
                 
                 // Do not unload persistent scenes such as the Bootstrapper.
                 if (sceneName.Equals(activeScene) || sceneName == "Bootstrapper") continue;
+                scenes.Add(sceneName);
+            }
+            
+            // Create an async operation group.
+            AsyncOperationGroup operationGroup = new AsyncOperationGroup(scenes.Count);
+            foreach (string scene in scenes)
+            {
+                AsyncOperation operation = SceneManager.UnloadSceneAsync(scene);
+                if (operation == null) continue;
+                
+                operationGroup.Operations.Add(operation);
+                OnSceneUnloaded.Invoke(scene);
+            }
+            
+            // Wait until all AsyncOperations in the group are done.
+            while (!operationGroup.IsDone)
+            {
+                await Task.Delay(100); // Delay to avoid tight loop.
             }
         }
     }
