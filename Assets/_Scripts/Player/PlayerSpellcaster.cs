@@ -22,7 +22,7 @@ namespace Turtinia.Player
         private TargetFinder _targetFinder;
         private readonly Dictionary<SpellDefinition, float> _spellReadyAt = new();
         private ResourceHub _hub;
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
         private bool _attackHeld;
 
         private void Awake()

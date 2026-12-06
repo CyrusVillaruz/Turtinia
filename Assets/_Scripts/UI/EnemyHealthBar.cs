@@ -9,7 +9,7 @@ namespace Turtinia.UI
         [SerializeField] private ResourcePool _pool;
         [SerializeField] private Image _fill;
 
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
 
         private void Awake()
         {

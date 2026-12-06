@@ -13,7 +13,7 @@ namespace Turtinia.UI
         [SerializeField] private float _hideDelay = 1f;
         [SerializeField] private float _fadeSpeed = 4f;
 
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
         private float _visibleUntil;
 
         private void Awake()

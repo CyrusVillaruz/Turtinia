@@ -14,7 +14,7 @@ namespace Turtinia.CameraSystem
         public bool IsEnemy => _sightRange > 0f;
 
         private Collider _collider;
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
 
         private readonly Plane[] _frustumPlanes = new Plane[6];
         private bool _isInPool;

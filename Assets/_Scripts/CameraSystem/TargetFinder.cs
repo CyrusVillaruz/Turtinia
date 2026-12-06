@@ -43,7 +43,7 @@ namespace Turtinia.CameraSystem
         private float _nextSoftLockCheck;
 
         private PlayerActions _playerActions;
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _targetPool.Clear();
@@ -290,7 +290,7 @@ namespace Turtinia.CameraSystem
             return nearest;
         }
         
-        private static Vector2 ScreenPosition(UnityEngine.Camera cam, Transform t, out bool inFront)
+        private static Vector2 ScreenPosition(Camera cam, Transform t, out bool inFront)
         {
             Vector3 viewport = cam.WorldToViewportPoint(t.position);
             inFront = viewport.z > 0f;

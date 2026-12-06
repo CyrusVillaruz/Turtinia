@@ -11,7 +11,7 @@ namespace Turtinia.Level
         [SerializeField] private GameObject _textPrompt;
 
         private PlayerInteractor _interactor;
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
         private bool _loading;
 
         private string TargetScene => string.IsNullOrEmpty(_sceneName) ? gameObject.name : _sceneName;

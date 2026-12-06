@@ -8,7 +8,7 @@ namespace Turtinia.CameraSystem
         [SerializeField] private RectTransform _crosshair;
         [SerializeField] private RectTransform _lockReticle;
         [SerializeField] private Vector3 _worldOffset = Vector3.zero;
-        private UnityEngine.Camera _camera;
+        private Camera _camera;
         private Canvas _rootCanvas;
         private RectTransform _reticleParent;
 
