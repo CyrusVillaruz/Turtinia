@@ -14,7 +14,7 @@ namespace Turtinia.CameraSystem
         public bool IsEnemy => _sightRange > 0f;
 
         private Collider _collider;
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
 
         private readonly Plane[] _frustumPlanes = new Plane[6];
         private bool _isInPool;
@@ -30,14 +30,13 @@ namespace Turtinia.CameraSystem
         private void Start()
         {
             _collider = GetComponent<Collider>();
-            _camera = UnityEngine.Camera.main;
         }
 
         private void Update()
         {
-            if (!_camera) return;
+            if (!_cam) return;
 
-            GeometryUtility.CalculateFrustumPlanes(_camera, _frustumPlanes);
+            GeometryUtility.CalculateFrustumPlanes(_cam, _frustumPlanes);
             bool isVisible = GeometryUtility.TestPlanesAABB(_frustumPlanes, _collider.bounds);
 
             if (isVisible == _isInPool) return;

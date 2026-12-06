@@ -8,19 +8,14 @@ namespace Turtinia.CameraSystem
         [SerializeField] private RectTransform _crosshair;
         [SerializeField] private RectTransform _lockReticle;
         [SerializeField] private Vector3 _worldOffset = Vector3.zero;
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
         private Canvas _rootCanvas;
         private RectTransform _reticleParent;
-
-        private void Start()
-        {
-            _camera = UnityEngine.Camera.main;
-        }
 
         private void LateUpdate()
         {
             Transform target = _targetFinder.CurrentTarget;
-            bool locked = _targetFinder.Mode != LockMode.FreeLook && target && _camera;
+            bool locked = _targetFinder.Mode != LockMode.FreeLook && target && _cam;
 
             SetVisible(_crosshair, !locked);
 
@@ -30,7 +25,7 @@ namespace Turtinia.CameraSystem
                 return;
             }
 
-            Vector3 screen = _camera.WorldToScreenPoint(target.position + _worldOffset);
+            Vector3 screen = _cam.WorldToScreenPoint(target.position + _worldOffset);
             bool inFront = screen.z > 0f;
 
             SetVisible(_lockReticle, inFront);

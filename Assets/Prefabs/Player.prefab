@@ -228,7 +228,8 @@ MonoBehaviour:
   _cameraLookSpeedThreshold: 5
   _selectionConeAngle: 60
   _selectCooldown: 0.5
-  _softLockRetargetInterval: 0.25
+  _autoSoftLock: 0
+  _softLockRetargetInterval: 1
   _softLockSwitchMargin: 1.5
   TargetPoolView: []
 --- !u!114 &7841149402049217187

@@ -22,13 +22,12 @@ namespace Turtinia.Player
         private TargetFinder _targetFinder;
         private readonly Dictionary<SpellDefinition, float> _spellReadyAt = new();
         private ResourceHub _hub;
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
         private bool _attackHeld;
 
         private void Awake()
         {
             _hub = GetComponent<ResourceHub>();
-            _camera = UnityEngine.Camera.main;
             _targetFinder = GetComponent<TargetFinder>();
         }
 
@@ -59,6 +58,7 @@ namespace Turtinia.Player
         {
             if (!spell) return;
             if (_spellReadyAt.TryGetValue(spell, out float readyAt) && Time.time < readyAt) return;
+            if (!_cam) return;
             if (!_hub.TryConsume(spell.Costs)) return;
 
             _spellReadyAt[spell] = Time.time + spell.Cooldown;
@@ -67,7 +67,7 @@ namespace Turtinia.Player
 
         private SpellCastContext BuildSpellContext()
         {
-            Transform cam = _camera.transform;
+            Transform cam = _cam.transform;
             Vector3 flatForward = Vector3.ProjectOnPlane(cam.forward, Vector3.up).normalized;
             Vector3 origin = transform.position
                              + cam.right * _muzzleOffset.x
@@ -102,8 +102,8 @@ namespace Turtinia.Player
 
         private Vector3 CrosshairAimPoint()
         {
-            Transform cam = _camera.transform;
-            Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+            Transform cam = _cam.transform;
+            Ray ray = _cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
             Vector3 rayStart = ray.GetPoint(Vector3.Distance(cam.position, transform.position));
             return Physics.Raycast(rayStart, ray.direction, out RaycastHit hit,

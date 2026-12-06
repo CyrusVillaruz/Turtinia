@@ -1,3 +1,4 @@
+using Turtinia.CameraSystem;
 using Turtinia.Combat;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,11 +10,10 @@ namespace Turtinia.UI
         [SerializeField] private ResourcePool _pool;
         [SerializeField] private Image _fill;
 
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
 
         private void Awake()
         {
-            _camera = UnityEngine.Camera.main;
             if (_pool == null)
             {
                 _pool = GetComponentInParent<ResourcePool>();
@@ -38,7 +38,8 @@ namespace Turtinia.UI
 
         private void LateUpdate()
         {
-            transform.rotation = _camera.transform.rotation;
+            if (!_cam) return;
+            transform.rotation = _cam.transform.rotation;
         }
     }
 }

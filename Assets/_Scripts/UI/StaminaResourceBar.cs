@@ -1,3 +1,4 @@
+using Turtinia.CameraSystem;
 using Turtinia.Combat;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,12 +14,11 @@ namespace Turtinia.UI
         [SerializeField] private float _hideDelay = 1f;
         [SerializeField] private float _fadeSpeed = 4f;
 
-        private Camera _camera;
+        private static Camera Cam => MainCameraProvider.Current;
         private float _visibleUntil;
 
         private void Awake()
         {
-            _camera = UnityEngine.Camera.main;
             _group.alpha = 0f;
         }
 
@@ -34,7 +34,8 @@ namespace Turtinia.UI
 
         private void LateUpdate()
         {
-            Transform cam = _camera.transform;
+            if (!Cam) return;
+            Transform cam = Cam.transform;
             transform.position = _target.position + cam.right * _offset.x + Vector3.up * _offset.y;
             transform.rotation = cam.rotation;
 

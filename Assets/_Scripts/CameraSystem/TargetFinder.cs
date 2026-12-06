@@ -28,6 +28,7 @@ namespace Turtinia.CameraSystem
         [SerializeField] private float _selectCooldown = 0.5f;
 
         [Header("Soft lock")]
+        [SerializeField] private bool _enableAutoSoftLock = false;
         [SerializeField] private float _softLockRetargetInterval = 0.25f;
         [Tooltip("Indicates how close a new enemy must be than current one before soft lock switches to prevent switching between two enemies at similar distances.")]
         [SerializeField] private float _softLockSwitchMargin = 1.5f;
@@ -37,13 +38,20 @@ namespace Turtinia.CameraSystem
         public Transform CurrentTarget => _currentTarget;
         public LockMode Mode => _mode;
 
+        // TODO: If adding an Options menu, hook this boolean to the "Enable Auto Soft Lock" option to toggle during runtime.
+        public bool EnableAutoSoftLock
+        {
+            get => _enableAutoSoftLock;
+            set => _enableAutoSoftLock = value;
+        }
+
         private Transform _currentTarget;
         private LockMode _mode = LockMode.FreeLook;
         private float _nextSelectTime;
         private float _nextSoftLockCheck;
 
         private PlayerActions _playerActions;
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _targetPool.Clear();
@@ -66,7 +74,6 @@ namespace Turtinia.CameraSystem
 
         private void Start()
         {
-            _camera = UnityEngine.Camera.main;
             Cursor.visible = false;
             Cursor.lockState = CursorLockMode.Locked;
 
@@ -88,6 +95,11 @@ namespace Turtinia.CameraSystem
                 ClearLock();
             }
 
+            if (!_enableAutoSoftLock && _mode == LockMode.SoftLock)
+            {
+                ClearLock();
+            }
+
             if (_playerActions.Camera.TargetLock.WasPressedThisFrame())
             {
                 if (_mode == LockMode.HardLock)
@@ -104,7 +116,7 @@ namespace Turtinia.CameraSystem
             {
                 HandleTargetSwitching();
             }
-            else if (inCombat)
+            else if (inCombat && _enableAutoSoftLock)
             {
                 UpdateSoftLock();
             }
@@ -146,9 +158,9 @@ namespace Turtinia.CameraSystem
         
         private void SyncFreeLookToCurrentView()
         {
-            if (!_camera) return;
+            if (!_cam) return;
 
-            Vector3 euler = _camera.transform.eulerAngles;
+            Vector3 euler = _cam.transform.eulerAngles;
             float yaw = Mathf.DeltaAngle(0f, euler.y);
             float pitch = Mathf.DeltaAngle(0f, euler.x);
 
@@ -233,9 +245,9 @@ namespace Turtinia.CameraSystem
         {
             if (Time.time < _nextSelectTime || !_currentTarget || _targetPool.Count < 2) return;
 
-            if (!_camera) return;
+            if (!_cam) return;
 
-            Vector2 origin = ScreenPosition(_camera, _currentTarget, out _);
+            Vector2 origin = ScreenPosition(_cam, _currentTarget, out _);
             float minCos = Mathf.Cos(_selectionConeAngle * Mathf.Deg2Rad);
 
             Transform best = null;
@@ -245,7 +257,7 @@ namespace Turtinia.CameraSystem
             {
                 if (candidate == _currentTarget) continue;
 
-                Vector2 offset = ScreenPosition(_camera, candidate, out bool inFront) - origin;
+                Vector2 offset = ScreenPosition(_cam, candidate, out bool inFront) - origin;
                 float distance = offset.magnitude;
 
                 if (!inFront || distance < 0.0001f) continue;
@@ -268,15 +280,15 @@ namespace Turtinia.CameraSystem
 
         private Transform NearestToScreenCenter()
         {
-            if (!_camera) return null;
+            if (!_cam) return null;
 
-            Vector2 center = new Vector2(0.5f * _camera.aspect, 0.5f);
+            Vector2 center = new Vector2(0.5f * _cam.aspect, 0.5f);
             Transform nearest = null;
             float shortest = float.MaxValue;
 
             foreach (Transform t in _targetPool)
             {
-                Vector2 position = ScreenPosition(_camera, t, out bool inFront);
+                Vector2 position = ScreenPosition(_cam, t, out bool inFront);
                 if (!inFront) continue;
 
                 float distance = Vector2.Distance(position, center);

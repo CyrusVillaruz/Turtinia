@@ -12,15 +12,16 @@ namespace Turtinia.SceneManagement
         public event Action<string> OnSceneUnloaded = delegate { };
         public event Action OnSceneGroupLoaded = delegate { };
 
+        private const string _bootstrapperSceneName = "Bootstrapper";
+
         private SceneGroup _activeSceneGroup;
 
-        public async Task LoadScenes(SceneGroup sceneGroup, IProgress<float> progress,
-            bool shouldReloadDupScenes = false)
+        public async Task LoadScenes(SceneGroup sceneGroup, IProgress<float> progress, bool shouldReloadDupScenes = false)
         {
             _activeSceneGroup = sceneGroup;
             List<string> loadedScenes = new List<string>();
 
-            await UnloadScenes();
+            await UnloadScenes(shouldReloadDupScenes ? null : sceneGroup);
 
             int sceneCount = SceneManager.sceneCount;
 
@@ -60,13 +61,27 @@ namespace Turtinia.SceneManagement
             OnSceneGroupLoaded.Invoke();
         }
 
-        public async Task UnloadScenes()
+        public async Task UnloadScenes(SceneGroup keepScenesInGroup = null)
         {
             List<string> scenes = new List<string>();
+            HashSet<string> keep = new HashSet<string>();
+            if (keepScenesInGroup != null)
+            {
+                foreach (SceneData sceneData in keepScenesInGroup.Scenes)
+                {
+                    keep.Add(sceneData.SceneName);
+                }
+            }
+
+            Scene bootstrapper = SceneManager.GetSceneByName(_bootstrapperSceneName);
+            if (bootstrapper.IsValid() && bootstrapper.isLoaded)
+            {
+                SceneManager.SetActiveScene(bootstrapper);
+            }
             string activeScene = SceneManager.GetActiveScene().name;
 
             int sceneCount = SceneManager.sceneCount;
-            for (int i = sceneCount - 1; i > 0; i--)
+            for (int i = sceneCount - 1; i >= 0; i--)
             {
                 Scene sceneAt = SceneManager.GetSceneAt(i);
                 if (!sceneAt.isLoaded) continue;
@@ -74,7 +89,8 @@ namespace Turtinia.SceneManagement
                 string sceneName  = sceneAt.name;
                 
                 // Do not unload persistent scenes such as the Bootstrapper.
-                if (sceneName.Equals(activeScene) || sceneName == "Bootstrapper") continue;
+                if (sceneName.Equals(activeScene) || sceneName == _bootstrapperSceneName) continue;
+                if (keep.Contains(sceneName)) continue;
                 scenes.Add(sceneName);
             }
             

@@ -1,24 +1,27 @@
+using Turtinia.CameraSystem;
 using Turtinia.Interfaces;
 using Turtinia.Player;
+using Turtinia.SceneManagement;
 using UnityEngine;
-using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 namespace Turtinia.Level
 {
     public class MagicCircle : MonoBehaviour, IInteractable
     {
-        [SerializeField] private string _sceneName;
+        [Tooltip("GroupName of the scene group on the Bootstrapper's SceneLoader.")]
+        [FormerlySerializedAs("_sceneName")]
+        [SerializeField] private string _sceneGroupName;
         [SerializeField] private GameObject _textPrompt;
 
         private PlayerInteractor _interactor;
-        private Camera _camera;
+        private static Camera _cam => MainCameraProvider.Current;
         private bool _loading;
 
-        private string TargetScene => string.IsNullOrEmpty(_sceneName) ? gameObject.name : _sceneName;
+        private string TargetGroup => string.IsNullOrEmpty(_sceneGroupName) ? gameObject.name : _sceneGroupName;
 
         private void Awake()
         {
-            _camera = UnityEngine.Camera.main;
             _textPrompt.SetActive(false);
         }
 
@@ -46,16 +49,20 @@ namespace Turtinia.Level
         {
             if (_loading) return;
 
-            // TODO: Load scene asynchronously to later add a Loading screen and fade-in/out effects.
-            string scene = TargetScene;
-            _loading = true;
-            SceneManager.LoadScene(scene);
+            SceneLoader loader = SceneLoader.Instance;
+            if (!loader)
+            {
+                Debug.LogError("No SceneLoader found.", this);
+                return;
+            }
+
+            _loading = loader.TryLoadSceneGroup(TargetGroup);
         }
 
         private void LateUpdate()
         {
-            if (!_interactor || !_camera) return;
-            _textPrompt.transform.rotation = _camera.transform.rotation;
+            if (!_interactor || !_cam) return;
+            _textPrompt.transform.rotation = _cam.transform.rotation;
         }
 
         private void Deselect()
