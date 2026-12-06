@@ -3,7 +3,7 @@ using Turtinia.Combat;
 using Unity.Cinemachine;
 using UnityEngine;
 
-namespace Turtinia.Camera
+namespace Turtinia.CameraSystem
 {
     public enum LockMode
     {

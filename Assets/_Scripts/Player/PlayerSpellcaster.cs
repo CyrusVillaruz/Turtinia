@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Turtinia.Combat;
 using Turtinia.Spells;
-using Turtinia.Camera;
+using Turtinia.CameraSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
 

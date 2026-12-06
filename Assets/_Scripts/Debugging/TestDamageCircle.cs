@@ -4,7 +4,7 @@ using Turtinia.Interfaces;
 using Unity.VisualScripting;
 using UnityEngine;
 
-namespace Turtinia.Debug
+namespace Turtinia.Debugging
 {
     public class TestDamageCircle : MonoBehaviour
     {

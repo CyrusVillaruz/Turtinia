@@ -2,7 +2,7 @@ using System.Collections;
 using Turtinia.Player;
 using UnityEngine;
 
-namespace Turtinia.Debug
+namespace Turtinia.Debugging
 {
     public class InvulVisual : MonoBehaviour
     {

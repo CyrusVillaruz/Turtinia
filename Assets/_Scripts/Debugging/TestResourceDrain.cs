@@ -2,7 +2,7 @@ using Turtinia.Combat;
 using Turtinia.Interfaces;
 using UnityEngine;
 
-namespace Turtinia.Debug
+namespace Turtinia.Debugging
 {
     public class TestResourceDrain : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Turtinia.Camera
+namespace Turtinia.CameraSystem
 {
     public class TargetReticle : MonoBehaviour
     {

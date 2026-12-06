@@ -1,7 +1,7 @@
 using Turtinia.Combat;
 using UnityEngine;
 
-namespace Turtinia.Debug
+namespace Turtinia.Debugging
 {
     public class TestTarget : ResourcePool, IDamageable
     {
