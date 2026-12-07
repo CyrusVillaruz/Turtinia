@@ -20,12 +20,12 @@ MonoBehaviour:
       _rangeTier: 0
       _emissions:
       - _emitterId: 
-        _pattern: {fileID: 11400000, guid: 1b1232f90dfca8f408ceb25c6c23b7ba, type: 2}
+        _pattern: {fileID: 11400000, guid: f1fcc640e4929a548926dfb19760cfbe, type: 2}
     - _name: 
       _rangeTier: 1
       _emissions:
       - _emitterId: 
-        _pattern: {fileID: 11400000, guid: 5169810e023fc3a4f8899ec7db551c32, type: 2}
+        _pattern: {fileID: 11400000, guid: f6d2c1968da6b3d4d9e9c700ec674206, type: 2}
     _subPhases:
     - _healthFraction: 0.3
       _attacks:
@@ -33,24 +33,29 @@ MonoBehaviour:
         _rangeTier: 1
         _emissions:
         - _emitterId: 
-          _pattern: {fileID: 11400000, guid: 7fcadd54e8e2fb244adfbe842e5f85e9, type: 2}
+          _pattern: {fileID: 11400000, guid: 8423859057a836542a3b0a93b62ab2e0, type: 2}
       - _name: 
         _rangeTier: 0
         _emissions:
         - _emitterId: 
-          _pattern: {fileID: 11400000, guid: 1b1232f90dfca8f408ceb25c6c23b7ba, type: 2}
+          _pattern: {fileID: 11400000, guid: f1fcc640e4929a548926dfb19760cfbe, type: 2}
   - _maxHealth: 400
     _attacks:
-    - _name: 
-      _rangeTier: 1
-      _emissions:
-      - _emitterId: 
-        _pattern: {fileID: 11400000, guid: 7fcadd54e8e2fb244adfbe842e5f85e9, type: 2}
     - _name: 
       _rangeTier: 0
       _emissions:
       - _emitterId: 
-        _pattern: {fileID: 11400000, guid: 23aa1d7c0af96cc45ba3073b66760a22, type: 2}
+        _pattern: {fileID: 11400000, guid: 720cd990ea48d9e469d115e5c131a8f7, type: 2}
+    - _name: 
+      _rangeTier: 1
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: f6d2c1968da6b3d4d9e9c700ec674206, type: 2}
+    - _name: 
+      _rangeTier: 1
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: e9350248d0450c84284ae38dfa3f7d82, type: 2}
     _subPhases: []
   _telegraphSeconds: 1
   _firingSeconds: 5
