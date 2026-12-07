@@ -3,6 +3,7 @@ using System.Collections;
 using Turtinia.Combat;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace Turtinia.Player
 {
@@ -10,12 +11,13 @@ namespace Turtinia.Player
     {
         [SerializeField] private ResourceCost[] _resourceCosts;
         [SerializeField] private float _distance = 3f;
-        [SerializeField] private float _iFrameDuration = 0.15f;
+        [Tooltip("How long the dash takes, in seconds. A plain dodge gives no invulnerability (GDD); only a dodge inside the PerfectDodge window does.")]
+        [FormerlySerializedAs("_iFrameDuration")]
+        [SerializeField] private float _dashDuration = 0.15f;
         [SerializeField] private float _cooldown = 0.2f;
 
         private CharacterController _controller;
         private PlayerController _playerController;
-        private PlayerHealth _health;
         private ResourceHub _hub;
         private float _nextDodgeTime;
 
@@ -28,7 +30,6 @@ namespace Turtinia.Player
         {
             _controller = GetComponent<CharacterController>();
             _playerController = GetComponent<PlayerController>();
-            _health = GetComponent<PlayerHealth>();
             _hub = GetComponent<ResourceHub>();
         }
 
@@ -53,7 +54,6 @@ namespace Turtinia.Player
             }
 
             DodgeStartTime = Time.time;
-            _health.GrantInvulnerability(_iFrameDuration);
             OnDodgeStarted?.Invoke();
             StartCoroutine(DodgeRoutine(direction.normalized));
         }
@@ -66,10 +66,10 @@ namespace Turtinia.Player
 
             Vector3 total = direction * _distance;
             float elapsed = 0f;
-            while (elapsed < _iFrameDuration)
+            while (elapsed < _dashDuration)
             {
-                float dt = Mathf.Min(Time.deltaTime, _iFrameDuration - elapsed);
-                _controller.Move(total * (dt / _iFrameDuration));
+                float dt = Mathf.Min(Time.deltaTime, _dashDuration - elapsed);
+                _controller.Move(total * (dt / _dashDuration));
                 elapsed += dt;
                 yield return null;
             }

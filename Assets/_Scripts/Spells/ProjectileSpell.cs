@@ -1,3 +1,4 @@
+using Turtinia.Pooling;
 using UnityEngine;
 
 namespace Turtinia.Spells
@@ -12,8 +13,7 @@ namespace Turtinia.Spells
 
         public override void Cast(SpellCastContext context)
         {
-            // TODO: Add projectile to projectile object pool for reuse.
-            Projectile projectile = Instantiate(_projectilePrefab, context.Origin, Quaternion.LookRotation(context.Direction));
+            Projectile projectile = PoolManager.Spawn(_projectilePrefab, context.Origin, Quaternion.LookRotation(context.Direction));
             projectile.Launch(_speed, _damage, _lifetime, context.Caster);
         }
     }

@@ -194,6 +194,55 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 230123810}
   m_CullTransparentMesh: 1
+--- !u!1 &987382965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 987382967}
+  - component: {fileID: 987382966}
+  m_Layer: 0
+  m_Name: PoolManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &987382966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987382965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b06a78119e4dff49aae72565ce37f1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Pooling.PoolManager
+  _prewarm:
+  - Prefab: {fileID: 2170508528596160724, guid: 0715cf910034e034682b2faaa56ecdfe, type: 3}
+    Count: 0
+  _defaultCapacity: 16
+  _maxPoolSize: 128
+--- !u!4 &987382967
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 987382965}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1310452558
 GameObject:
   m_ObjectHideFlags: 0
@@ -227,7 +276,7 @@ MonoBehaviour:
   _player: {fileID: 1764416650}
   _playerHitboxScale: 0.8
   _knockbackDistance: 1
-  _destroyBulletsOnInvulnerableHit: 1
+  _shouldDestroyBulletsOnInvulHit: 1
   _levelMask:
     serializedVersion: 2
     m_Bits: 0
@@ -368,6 +417,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1561128141 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2891729679491175055, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
+  m_PrefabInstance: {fileID: 1764416649}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1601196827
 GameObject:
   m_ObjectHideFlags: 0
@@ -952,7 +1006,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2891729679491175055, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1764416653}
   m_SourcePrefab: {fileID: 100100000, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
 --- !u!4 &1764416650 stripped
 Transform:
@@ -964,7 +1021,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6427232003022602593, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
   m_PrefabInstance: {fileID: 1764416649}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1561128141}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 364577413a3a4ed8bb8a16e3135853b9, type: 3}
@@ -975,12 +1032,24 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8833524544054667834, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
   m_PrefabInstance: {fileID: 1764416649}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1561128141}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe65e3c691fac85409b2ea313d6ef3e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetFinder
+--- !u!114 &1764416653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1561128141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d0672d6f2f0b5249ab5f22d7bb8c000, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Debugging.DodgeDebugOverlay
 --- !u!1 &1883104763
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,3 +1261,4 @@ SceneRoots:
   - {fileID: 2139889983}
   - {fileID: 1883104764}
   - {fileID: 1310452560}
+  - {fileID: 987382967}

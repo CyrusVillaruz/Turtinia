@@ -133,6 +133,41 @@ namespace Turtinia.Combat.Bullets
             }
             return false;
         }
+        
+        public int CountBulletsNearPlayer(float rangeMetres, out int totalWithinRange)
+        {
+            totalWithinRange = 0;
+            if (_playerBulletTarget == null) return 0;
+
+            _playerBulletTarget.EnsureBound();
+            if (!_playerBulletTarget.HasPlayer) return 0;
+
+            _playerBulletTarget.RefreshShape(_playerHitboxScale);
+            float reachMetres = _playerBulletTarget.HitRadius + rangeMetres;
+            int newlyWithinCount = 0;
+            for (int bulletIndex = 0; bulletIndex < _activeBulletCount; bulletIndex++)
+            {
+                ref Bullet bullet = ref _bullets[bulletIndex];
+                bool isWithin = BulletHitTest.IsWithin(bullet, _bulletRenderer[bullet.BulletTypeIndex],
+                    _playerBulletTarget.AxisX, _playerBulletTarget.AxisZ,
+                    _playerBulletTarget.AxisBottomY, _playerBulletTarget.AxisTopY, reachMetres);
+
+                if (isWithin)
+                {
+                    totalWithinRange++;
+                    if (!bullet.HasEnteredDodgeRange)
+                    {
+                        bullet.HasEnteredDodgeRange = true;
+                        newlyWithinCount++;
+                    }
+                }
+                else
+                {
+                    bullet.HasEnteredDodgeRange = false;
+                }
+            }
+            return newlyWithinCount;
+        }
 
         public bool AnyBulletWithin(Vector3 point, float rangeMetres)
         {

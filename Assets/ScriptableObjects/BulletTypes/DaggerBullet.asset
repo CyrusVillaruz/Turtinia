@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e362f1c3b94382e4db00ea8660339693, type: 3}
   m_Name: DaggerBullet
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Combat.BulletTypeDefinition
-  _meshShape: 2
+  _meshShape: 1
   _size: {x: 1, y: 0.5, z: 1.5}
   _hitbox: 1
   _hitboxScale: 1
   _material: {fileID: 2100000, guid: 6f44cb013beb77444b742c5093145a06, type: 2}
-  _baseColor: {r: 1, g: 1, b: 1, a: 1}
+  _baseColor: {r: 1, g: 0, b: 0, a: 1}
   _glowColor: {r: 0, g: 0, b: 0, a: 1}

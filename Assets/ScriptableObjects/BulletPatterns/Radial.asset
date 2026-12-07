@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: caae35ece03ec874d80ab1a55bf3683c, type: 3}
   m_Name: Radial
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Combat.PatternDefinition
-  _bulletType: {fileID: 11400000, guid: 11d33b191cb58784ba0642a69a7e6be5, type: 2}
+  _bulletType: {fileID: 11400000, guid: 983af84e9aaf07840bb7810b4b9d102a, type: 2}
   _bulletSpeed: 6
   _bulletLifetime: 8
   _burstLayout: 0

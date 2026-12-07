@@ -1,18 +1,28 @@
 using Turtinia.Combat;
+using Turtinia.Pooling;
 using UnityEngine;
 
 namespace Turtinia.Debugging
 {
-    public class TestTarget : ResourcePool, IDamageable
+    public class TestTarget : ResourcePool, IDamageable, IPoolable
     {
         public bool TakeDamage(float damage)
         {
             UpdateResource(-damage);
             if (Current <= 0f)
             {
-                Destroy(gameObject);
+                PoolManager.Despawn(gameObject);
             }
             return true;
+        }
+
+        public void OnTakenFromPool()
+        {
+            Restore(Max);
+        }
+
+        public void OnReturnedToPool()
+        {
         }
     }
 }

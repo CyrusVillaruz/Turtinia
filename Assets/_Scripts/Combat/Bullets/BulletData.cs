@@ -11,6 +11,7 @@ namespace Turtinia.Combat.Bullets
         public int BulletTypeIndex;
         public Vector3 LastWallCheckPosition;
         public int WallCheckFrameOffset;
+        public bool HasEnteredDodgeRange;
     }
     
     internal sealed class BulletTypeRuntime

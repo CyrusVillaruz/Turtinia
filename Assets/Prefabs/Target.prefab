@@ -91,6 +91,8 @@ GameObject:
   - component: {fileID: 5845747022761118607}
   - component: {fileID: 3816883544531037227}
   - component: {fileID: 4099217086380427559}
+  - component: {fileID: 2192277081951654880}
+  - component: {fileID: 3073375377552837917}
   m_Layer: 6
   m_Name: Target
   m_TagString: Untagged
@@ -276,6 +278,40 @@ MonoBehaviour:
           m_Value1: 0
         Name: Self
         m_Value: {fileID: 889657544830275187}
+--- !u!114 &2192277081951654880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889657544830275187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb773a18855ad6142a1b8dcd24410d2b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Combat.Bullets.PatternRunner
+  _muzzle: {fileID: 0}
+  _aimTarget: {fileID: 0}
+  _pivotHeightAboveGround: 0
+  _attackPattern: {fileID: 11400000, guid: c69390286d8c6fa49a3395840174d0c1, type: 2}
+  _indicator: {fileID: 0}
+  _autoPlayPattern: {fileID: 0}
+  _autoPlayTelegraphSeconds: 1
+  _autoPlayFiringSeconds: 5
+  _autoPlayCooldownSeconds: 3
+  _repeatAutoPlay: 1
+--- !u!114 &3073375377552837917
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889657544830275187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c52367f94a3d564bbac2b07991f4ba4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.EnemyAI.EnemyPoolReset
 --- !u!1 &2996813138943776209
 GameObject:
   m_ObjectHideFlags: 0

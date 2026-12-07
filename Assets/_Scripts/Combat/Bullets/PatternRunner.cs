@@ -18,6 +18,9 @@ namespace Turtinia.Combat.Bullets
                  "about 1 if it is at the centre of a 2 m tall body.")]
         [SerializeField, Min(0f)] private float _pivotHeightAboveGround;
 
+        [Tooltip("The pattern an enemy fires when its behaviour tree uses the Fire Attack Pattern node.")]
+        [SerializeField] private PatternDefinition _attackPattern;
+
         [Tooltip("Draws the warning shape before a pattern fires. Found on this object automatically if left empty.")]
         [SerializeField] private PatternIndicator _indicator;
 
@@ -45,6 +48,7 @@ namespace Turtinia.Combat.Bullets
         public bool IsPlaying => _activePattern != null;
         public bool IsTelegraphing => _patternWaitingForTelegraph != null;
         public PatternDefinition ActivePattern => _activePattern;
+        public PatternDefinition AttackPattern => _attackPattern;
 
         private Transform MuzzleTransform => _muzzle != null ? _muzzle : transform;
 
@@ -69,6 +73,11 @@ namespace Turtinia.Combat.Bullets
             StopPattern();
         }
         
+        public void SetAimTarget(Transform aimTarget)
+        {
+            _aimTarget = aimTarget;
+        }
+
         public void BeginTelegraph(PatternDefinition pattern, float seconds)
         {
             if (pattern == null || pattern.BulletType == null) return;

@@ -17,5 +17,5 @@ MonoBehaviour:
   _hitbox: 0
   _hitboxScale: 1
   _material: {fileID: 2100000, guid: 6f44cb013beb77444b742c5093145a06, type: 2}
-  _color: {r: 1, g: 1, b: 1, a: 1}
+  _baseColor: {r: 1, g: 0, b: 0, a: 1}
   _glowColor: {r: 0, g: 0, b: 0, a: 1}

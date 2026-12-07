@@ -1,4 +1,5 @@
 using Turtinia.Combat;
+using Turtinia.Pooling;
 using UnityEngine;
 
 namespace Turtinia.Spells
@@ -37,10 +38,9 @@ namespace Turtinia.Spells
             Despawn();
         }
 
-        // TODO: Add projectile to a projectile object pool for performance.
         private void Despawn()
         {
-            Destroy(gameObject);
+            PoolManager.Despawn(gameObject);
         }
     } 
 }
