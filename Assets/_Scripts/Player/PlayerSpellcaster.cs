@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Turtinia.Combat;
+using Turtinia.Relics;
 using Turtinia.Spells;
 using Turtinia.CameraSystem;
 using UnityEngine;
@@ -22,12 +23,14 @@ namespace Turtinia.Player
         private TargetFinder _targetFinder;
         private readonly Dictionary<SpellDefinition, float> _spellReadyAt = new();
         private ResourceHub _hub;
+        private RelicInventory _relics;
         private static Camera _cam => MainCameraProvider.Current;
         private bool _attackHeld;
 
         private void Awake()
         {
             _hub = GetComponent<ResourceHub>();
+            _relics = GetComponent<RelicInventory>();
             _targetFinder = GetComponent<TargetFinder>();
         }
 
@@ -46,6 +49,23 @@ namespace Turtinia.Player
             }
         }
 
+        // Hook these two to the CastRelic1 and CastRelic2 actions in the player's input events.
+        public void OnCastRelic1(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                TryCastRelicSpell(0);
+            }
+        }
+
+        public void OnCastRelic2(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+            {
+                TryCastRelicSpell(1);
+            }
+        }
+
         private void Update()
         {
             if (_attackHeld)
@@ -54,12 +74,19 @@ namespace Turtinia.Player
             }
         }
 
-        private void TryCast(SpellDefinition spell)
+        // Spell 1 is the first relic spell obtained, spell 2 the second. The Vampire Ring lowers their costs.
+        private void TryCastRelicSpell(int slotIndex)
+        {
+            if (!_relics) return;
+            TryCast(_relics.GetSpell(slotIndex), _relics.SpellCostMultiplier);
+        }
+
+        private void TryCast(SpellDefinition spell, float costMultiplier = 1f)
         {
             if (!spell) return;
             if (_spellReadyAt.TryGetValue(spell, out float readyAt) && Time.time < readyAt) return;
             if (!_cam) return;
-            if (!_hub.TryConsume(spell.Costs)) return;
+            if (!_hub.TryConsume(spell.Costs, costMultiplier)) return;
 
             _spellReadyAt[spell] = Time.time + spell.Cooldown;
             spell.Cast(BuildSpellContext());

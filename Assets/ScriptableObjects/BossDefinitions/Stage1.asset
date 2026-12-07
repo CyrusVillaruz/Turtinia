@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.BossAI.BossDefinition
   _displayName: Stage1 Boss
   _healthBars:
-  - _maxHealth: 400
+  - _maxHealth: 20
     _attacks:
     - _name: 
       _rangeTier: 0
@@ -39,7 +39,7 @@ MonoBehaviour:
         _emissions:
         - _emitterId: 
           _pattern: {fileID: 11400000, guid: f1fcc640e4929a548926dfb19760cfbe, type: 2}
-  - _maxHealth: 400
+  - _maxHealth: 20
     _attacks:
     - _name: 
       _rangeTier: 0

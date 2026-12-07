@@ -25,23 +25,33 @@ namespace Turtinia.Combat
         }
 
         public bool TryGet(ResourceType type, out IResource pool) => _pools.TryGetValue(type, out pool);
-        
 
-        // TODO: Call when casting Mana Blast.
-        public bool TryConsume(IReadOnlyList<ResourceCost> costs)
+        public bool TryConsume(IReadOnlyList<ResourceCost> costs) => TryConsume(costs, 1f);
+
+        // costMultiplier scales every cost: relics lower spell costs, while the dodge and other costs use 1.
+        public bool TryConsume(IReadOnlyList<ResourceCost> costs, float costMultiplier)
         {
             foreach (ResourceCost cost in costs)
             {
-                if (!_pools.TryGetValue(cost.Type, out IResource pool) || !pool.CanAfford(cost.Amount))
+                if (!_pools.TryGetValue(cost.Type, out IResource pool) || !pool.CanAfford(cost.Amount * costMultiplier))
                 {
                     return false;
                 }
             }
             foreach (ResourceCost cost in costs)
             {
-                _pools[cost.Type].TryConsume(cost.Amount);
+                _pools[cost.Type].TryConsume(cost.Amount * costMultiplier);
             }
             return true;
+        }
+
+        // Removes every modifier a relic added, on all pools.
+        public void RemoveModifiers(object source)
+        {
+            foreach (IResource pool in _pools.Values)
+            {
+                pool.RemoveModifiers(source);
+            }
         }
     }
 }

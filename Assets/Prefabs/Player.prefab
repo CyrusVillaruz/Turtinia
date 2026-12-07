@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 6612801801408871225}
   - component: {fileID: 2334011163751648432}
   - component: {fileID: 6427232003022602593}
+  - component: {fileID: 7447372986959105353}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -228,7 +229,7 @@ MonoBehaviour:
   _cameraLookSpeedThreshold: 5
   _selectionConeAngle: 60
   _selectCooldown: 0.5
-  _autoSoftLock: 0
+  _enableAutoSoftLock: 0
   _softLockRetargetInterval: 1
   _softLockSwitchMargin: 1.5
   TargetPoolView: []
@@ -342,11 +343,35 @@ MonoBehaviour:
     m_ActionId: aefed266-173f-4ad9-a0c7-c98d9edb257e
     m_ActionName: 'Gameplay/Dodge[/Keyboard/leftShift]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2334011163751648432}
+        m_TargetAssemblyTypeName: Turtinia.Player.PlayerSpellcaster, Assembly-CSharp
+        m_MethodName: OnCastRelic1
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 450a335b-0231-4e26-9543-02340527fff1
     m_ActionName: 'Gameplay/CastRelic1[/Keyboard/1]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2334011163751648432}
+        m_TargetAssemblyTypeName: Turtinia.Player.PlayerSpellcaster, Assembly-CSharp
+        m_MethodName: OnCastRelic2
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 36e76220-0fe3-48a3-83e7-04b552410cc4
     m_ActionName: 'Gameplay/CastRelic2[/Keyboard/2]'
   - m_PersistentCalls:
@@ -383,8 +408,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-    m_ActionId: 7888f227-9d68-4048-9a31-ed58145cbed7
-    m_ActionName: 'UI/Interact[/Keyboard/e]'
+    m_ActionId: 85516db6-0b3a-45b7-b9ea-6fe6753e9d3f
+    m_ActionName: 'Gameplay/Interact[/Keyboard/e]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Gameplay
@@ -442,6 +467,7 @@ MonoBehaviour:
   _baseMax: 10
   _regenPerSecond: 0
   _regenDelay: 1
+  _regenOnlyOutOfCombat: 0
   _onResourceChangedEventChannel: {fileID: 11400000, guid: 3648d0cfd40932e49b9e0e60de62f4ac, type: 2}
   _onPlayerDeath: {fileID: 11400000, guid: 505796ebafd49ef4897ca3947cf5ca46, type: 2}
   _invulnerabilityStarted: {fileID: 11400000, guid: 668090b1c65f47747a961eb5f9f16bb4, type: 2}
@@ -559,6 +585,7 @@ MonoBehaviour:
   _baseMax: 150
   _regenPerSecond: 10
   _regenDelay: 1
+  _regenOnlyOutOfCombat: 1
   _onResourceChangedEventChannel: {fileID: 11400000, guid: e8d0ee75a2df4fb449263499564c63b5, type: 2}
 --- !u!114 &1800512030293258649
 MonoBehaviour:
@@ -576,6 +603,7 @@ MonoBehaviour:
   _baseMax: 100
   _regenPerSecond: 8
   _regenDelay: 1
+  _regenOnlyOutOfCombat: 0
   _onResourceChangedEventChannel: {fileID: 11400000, guid: 5e56bb8fdbf911249ac51cc979a62fa8, type: 2}
 --- !u!114 &3925996006683276470
 MonoBehaviour:
@@ -593,7 +621,7 @@ MonoBehaviour:
   - Type: {fileID: 11400000, guid: ceb49955e2f69c849983a3ff4b15563e, type: 2}
     Amount: 20
   _distance: 5
-  _iFrameDuration: 0.15
+  _dashDuration: 0.15
   _cooldown: 1
 --- !u!114 &5356376356338005376
 MonoBehaviour:
@@ -623,8 +651,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7955bd464ea4c4c84509d616e1b848c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Player.PerfectDodge
+  _triggerRange: 5
   _window: 0.15
   _refundFraction: 1
+  _successInvulnerabilitySeconds: 1
 --- !u!114 &2334011163751648432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,6 +686,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 364577413a3a4ed8bb8a16e3135853b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Player.PlayerInteractor
+--- !u!114 &7447372986959105353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2891729679491175055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a5e72e33d4b3df4282a9470e872dd1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Relics.RelicInventory
+  _onRelicObtained: {fileID: 11400000, guid: 0116a3e6464c1fb4eab506140e5cc50e, type: 2}
+  _debugStartingRelics: []
 --- !u!1 &3625725889641450524
 GameObject:
   m_ObjectHideFlags: 0
