@@ -464,7 +464,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 5764467589960514448}
         m_TargetAssemblyTypeName: Turtinia.Player.PlayerHealth, Assembly-CSharp
-        m_MethodName: TakeDamage
+        m_MethodName: HasTakenDamage
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6124c63d9918ec749bd0c80acd9839eb, type: 3}
+  m_Name: Stage1
+  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.BossAI.BossDefinition
+  _displayName: Stage1 Boss
+  _healthBars:
+  - _maxHealth: 400
+    _attacks:
+    - _name: 
+      _rangeTier: 0
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: 1b1232f90dfca8f408ceb25c6c23b7ba, type: 2}
+    - _name: 
+      _rangeTier: 1
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: 5169810e023fc3a4f8899ec7db551c32, type: 2}
+    _subPhases:
+    - _healthFraction: 0.3
+      _attacks:
+      - _name: 
+        _rangeTier: 1
+        _emissions:
+        - _emitterId: 
+          _pattern: {fileID: 11400000, guid: 7fcadd54e8e2fb244adfbe842e5f85e9, type: 2}
+      - _name: 
+        _rangeTier: 0
+        _emissions:
+        - _emitterId: 
+          _pattern: {fileID: 11400000, guid: 1b1232f90dfca8f408ceb25c6c23b7ba, type: 2}
+  - _maxHealth: 400
+    _attacks:
+    - _name: 
+      _rangeTier: 1
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: 7fcadd54e8e2fb244adfbe842e5f85e9, type: 2}
+    - _name: 
+      _rangeTier: 0
+      _emissions:
+      - _emitterId: 
+        _pattern: {fileID: 11400000, guid: 23aa1d7c0af96cc45ba3073b66760a22, type: 2}
+    _subPhases: []
+  _telegraphSeconds: 1
+  _firingSeconds: 5
+  _cooldownSeconds: 3
+  _rangeChangeExtraDelaySeconds: 1
+  _phaseChangeInvulSeconds: 2
+  _thresholdChangeSeconds: 1
+  _introSeconds: 1
+  _repositionSpeed: 14
+  _maxRepositionSeconds: 2.5
+  _returnSpeed: 20
+  _closeDistance: 12
+  _midDistance: 25
+  _longDistance: 35

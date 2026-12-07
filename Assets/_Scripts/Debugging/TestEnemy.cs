@@ -6,7 +6,7 @@ namespace Turtinia.Debugging
 {
     public class TestTarget : ResourcePool, IDamageable, IPoolable
     {
-        public bool TakeDamage(float damage)
+        public bool HasTakenDamage(float damage)
         {
             UpdateResource(-damage);
             if (Current <= 0f)

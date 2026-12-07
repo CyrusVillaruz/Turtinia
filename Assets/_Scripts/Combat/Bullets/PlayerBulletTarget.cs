@@ -90,7 +90,7 @@ namespace Turtinia.Combat
         // The call still reaches PlayerHealth when invulnerable, so the existing perfect dodge check keeps working.
         public bool TryDamage(Vector3 hitDirection, float knockbackDistance)
         {
-            if (_playerDamageable == null || !_playerDamageable.TakeDamage(DAMAGE)) return false;
+            if (_playerDamageable == null || !_playerDamageable.HasTakenDamage(DAMAGE)) return false;
 
             _playerKnockbackable?.Knockback(hitDirection, knockbackDistance);
             return true;

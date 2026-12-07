@@ -21,7 +21,7 @@ namespace Turtinia.Player
             _invulnerableUntil = Mathf.Max(_invulnerableUntil, Time.time + seconds);
         }
         
-        public bool TakeDamage(float damage)
+        public bool HasTakenDamage(float damage)
         {
             if (Current <= 0f) return false;
             if (IsInvulnerable)

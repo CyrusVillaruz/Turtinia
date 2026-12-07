@@ -472,6 +472,20 @@ MonoBehaviour:
         asset: {fileID: 102900000, guid: 168a2b1146be9c847be877849bd27040, type: 3}
         guid: 168a2b1146be9c847be877849bd27040
       SceneType: 0
+  - GroupName: Stage2
+    Scenes:
+    - Reference:
+        asset: {fileID: 102900000, guid: 8aae7fdfac38c9e4f840e616c7f8087f, type: 3}
+        guid: 8aae7fdfac38c9e4f840e616c7f8087f
+      SceneType: 5
+    - Reference:
+        asset: {fileID: 102900000, guid: d5674904da6633c4883e2b0847964bdc, type: 3}
+        guid: d5674904da6633c4883e2b0847964bdc
+      SceneType: 3
+    - Reference:
+        asset: {fileID: 102900000, guid: 1468457ab7cb4c942b2d9f7c61331b1a, type: 3}
+        guid: 1468457ab7cb4c942b2d9f7c61331b1a
+      SceneType: 0
   _fadeGroup: {fileID: 2075313709}
   _fadeDuration: 0.5
 --- !u!4 &1224535531

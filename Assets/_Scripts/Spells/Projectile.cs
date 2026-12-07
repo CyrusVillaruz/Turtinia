@@ -34,7 +34,7 @@ namespace Turtinia.Spells
             if (other.isTrigger) return;
             if (_owner != null && other.transform.IsChildOf(_owner)) return;
 
-            other.GetComponentInParent<IDamageable>()?.TakeDamage(_damage);
+            other.GetComponentInParent<IDamageable>()?.HasTakenDamage(_damage);
             Despawn();
         }
 

@@ -14,7 +14,7 @@ namespace Turtinia.Debugging
         private void OnTriggerStay(Collider other)
         {
             IDamageable damageable = other.GetComponent<IDamageable>();
-            if (damageable == null || !damageable.TakeDamage(_damage)) return;
+            if (damageable == null || !damageable.HasTakenDamage(_damage)) return;
 
             Vector3 direction = other.transform.position - transform.position;
             other.GetComponent<IKnockbackable>()?.Knockback(direction, _knockbackDistance);
