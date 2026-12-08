@@ -417,11 +417,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
---- !u!1 &1561128141 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2891729679491175055, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-  m_PrefabInstance: {fileID: 1764416649}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1601196827
 GameObject:
   m_ObjectHideFlags: 0
@@ -672,9 +667,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1619071721}
   - component: {fileID: 1619071725}
-  - component: {fileID: 1619071724}
   - component: {fileID: 1619071723}
   - component: {fileID: 1619071722}
+  - component: {fileID: 1619071726}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -773,14 +768,6 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 11400000, guid: b0cbde16e9941f14e99d235be2521a81, type: 2}
---- !u!81 &1619071724
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1619071720}
-  m_Enabled: 1
 --- !u!20 &1619071725
 Camera:
   m_ObjectHideFlags: 0
@@ -832,6 +819,20 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &1619071726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1619071720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioListener
+  nonRigidbodyVelocity: 0
+  attenuationObject: {fileID: 0}
 --- !u!1 &1699294254
 GameObject:
   m_ObjectHideFlags: 0
@@ -963,34 +964,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_ActionId
-      value: 85516db6-0b3a-45b7-b9ea-6fe6753e9d3f
-      objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_ActionName
-      value: 'Gameplay/Interact[/Keyboard/e]'
-      objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1764416651}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: OnInteract
-      objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Turtinia.Player.PlayerInteractor, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 7841149402049217187, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: m_ActionEvents.Array.data[13].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 8833524544054667834, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
       propertyPath: _playerCamera
       value: 
@@ -999,57 +972,27 @@ PrefabInstance:
       propertyPath: _targetCamera
       value: 
       objectReference: {fileID: 2136608614}
-    - target: {fileID: 8833524544054667834, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      propertyPath: _softLockRetargetInterval
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2891729679491175055, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1764416653}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
 --- !u!4 &1764416650 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3472722045544353040, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
   m_PrefabInstance: {fileID: 1764416649}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1764416651 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6427232003022602593, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
-  m_PrefabInstance: {fileID: 1764416649}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561128141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 364577413a3a4ed8bb8a16e3135853b9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Player.PlayerInteractor
 --- !u!114 &1764416652 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8833524544054667834, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
   m_PrefabInstance: {fileID: 1764416649}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561128141}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe65e3c691fac85409b2ea313d6ef3e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetFinder
---- !u!114 &1764416653
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561128141}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d0672d6f2f0b5249ab5f22d7bb8c000, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Debugging.DodgeDebugOverlay
 --- !u!1 &1883104763
 GameObject:
   m_ObjectHideFlags: 0

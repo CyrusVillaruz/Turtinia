@@ -268,9 +268,7 @@ namespace Turtinia.Combat.Bullets
                 _bullets[bulletIndex] = _bullets[_activeBulletCount];
             }
         }
-
-        // True when a level collider lies between where the bullet was at its last check and where it is now.
-        // A single ray from the centre: very wide bullets can clip a wall corner before they are removed.
+        
         private bool HitsLevel(in Bullet bullet, BulletTypeRuntime bulletType)
         {
             Vector3 movement = bullet.Position - bullet.LastWallCheckPosition;
