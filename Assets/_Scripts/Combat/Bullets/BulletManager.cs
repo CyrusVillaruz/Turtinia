@@ -20,7 +20,7 @@ namespace Turtinia.Combat.Bullets
 
         [Header("Level geometry")]
         [SerializeField] private LayerMask _levelMask;
-        [Tooltip("Each bullet checks for geometry once every this many frames, to save time.")]
+        [Tooltip("Each bullet checks for geometry once every this many frames.")]
         [SerializeField, Min(1)] private int _wallCheckInterval = 3;
 
         [Header("Heights")]
@@ -43,7 +43,7 @@ namespace Turtinia.Combat.Bullets
             get
             {
                 if (_playerBulletTarget == null) return null;
-                _playerBulletTarget.EnsureBound();
+                _playerBulletTarget.CachePlayer();
                 return _playerBulletTarget.PlayerTransform;
             }
         }
@@ -72,9 +72,10 @@ namespace Turtinia.Combat.Bullets
             _bulletRenderer?.Release();
         }
 
-        public bool Fire(BulletTypeDefinition bulletType, Vector3 position, Vector3 direction, float speed, float lifetime)
+        public void Fire(BulletTypeDefinition bulletType, Vector3 position, Vector3 direction, float speed,
+            float lifetime)
         {
-            if (bulletType == null || lifetime <= 0f || _bullets == null) return false;
+            if (bulletType == null || lifetime <= 0f || _bullets == null) return;
 
             if (_activeBulletCount >= _bullets.Length)
             {
@@ -84,7 +85,8 @@ namespace Turtinia.Combat.Bullets
                     Debug.LogWarning($"BulletManager is full ({_bullets.Length} bullets). New bullets are dropped. " +
                                      "Raise Max Bullets or fire fewer.", this);
                 }
-                return false;
+
+                return;
             }
 
             int bulletTypeIndex = _bulletRenderer.GetTypeIndex(bulletType);
@@ -92,7 +94,7 @@ namespace Turtinia.Combat.Bullets
             {
                 direction.y = 0f;
             }
-            if (direction.sqrMagnitude < 0.0001f) return false;
+            if (direction.sqrMagnitude < 0.0001f) return;
             direction.Normalize();
 
             _bullets[_activeBulletCount++] = new Bullet
@@ -105,7 +107,6 @@ namespace Turtinia.Combat.Bullets
                 LastWallCheckPosition = position,
                 WallCheckFrameOffset = _totalBulletsFired++ % Mathf.Max(1, _wallCheckInterval)
             };
-            return true;
         }
 
         public void ClearAllBullets()
@@ -117,7 +118,7 @@ namespace Turtinia.Combat.Bullets
         {
             if (_playerBulletTarget == null) return false;
 
-            _playerBulletTarget.EnsureBound();
+            _playerBulletTarget.CachePlayer();
             if (!_playerBulletTarget.HasPlayer) return false;
 
             _playerBulletTarget.RefreshShape(_playerHitboxScale);
@@ -139,7 +140,7 @@ namespace Turtinia.Combat.Bullets
             totalWithinRange = 0;
             if (_playerBulletTarget == null) return 0;
 
-            _playerBulletTarget.EnsureBound();
+            _playerBulletTarget.CachePlayer();
             if (!_playerBulletTarget.HasPlayer) return 0;
 
             _playerBulletTarget.RefreshShape(_playerHitboxScale);
@@ -186,7 +187,7 @@ namespace Turtinia.Combat.Bullets
         {
             if (_bullets == null) return;
 
-            _playerBulletTarget.EnsureBound();
+            _playerBulletTarget.CachePlayer();
             if (_activeBulletCount == 0) return;
 
             float deltaTime = Time.deltaTime;

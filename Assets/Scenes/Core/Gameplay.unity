@@ -970,12 +970,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7447372986959105353, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
       propertyPath: _debugStartingRelics.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7447372986959105353, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
       propertyPath: '_debugStartingRelics.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: 47adbafc2abff6f44a54261ac5d515e1, type: 2}
+    - target: {fileID: 7447372986959105353, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
+      propertyPath: '_debugStartingRelics.Array.data[1]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f62c9b49d4cd8e047bec6b1aa06d4958, type: 2}
+    - target: {fileID: 7447372986959105353, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
+      propertyPath: '_debugStartingRelics.Array.data[2]'
+      value: 
+      objectReference: {fileID: 11400000, guid: f62c9b49d4cd8e047bec6b1aa06d4958, type: 2}
     - target: {fileID: 8833524544054667834, guid: 06b695db0a06b424aaf22c6ab9eab946, type: 3}
       propertyPath: _playerCamera
       value: 
