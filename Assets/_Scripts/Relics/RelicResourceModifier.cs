@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace Turtinia.Relics
 {
-    // One percent change a relic makes to a resource (for example Wind Necklace: Stamina, MaxAmount, 0.5).
     [Serializable]
     public struct RelicResourceModifier
     {

@@ -3,9 +3,6 @@ using UnityEngine;
 
 namespace Turtinia.Combat
 {
-    // A number with a base value and percent modifiers (relics add them).
-    // Value = BaseValue * (1 + sum of all percents), never below 0. Percents are fractions: 0.25 = +25%, -0.4 = -40%.
-    // Each modifier remembers its source, so all modifiers of one relic can be removed together.
     public class Stat
     {
         private readonly struct Modifier
@@ -48,7 +45,6 @@ namespace Turtinia.Combat
             Recalculate();
         }
 
-        // Returns true if anything was removed.
         public bool RemoveModifiersFrom(object source)
         {
             int removedCount = _modifiers.RemoveAll(modifier => modifier.Source == source);

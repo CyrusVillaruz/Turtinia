@@ -3,8 +3,6 @@ using UnityEngine.Pool;
 
 namespace Turtinia.Pooling
 {
-    // Added automatically by the PoolManager to every pooled instance. Remembers which pool it came from,
-    // so PoolManager.Despawn can send it back.
     public class PooledObject : MonoBehaviour
     {
         private IPoolable[] _poolables;

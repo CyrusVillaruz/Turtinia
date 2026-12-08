@@ -225,7 +225,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Pooling.PoolManager
   _prewarm:
   - Prefab: {fileID: 2170508528596160724, guid: 0715cf910034e034682b2faaa56ecdfe, type: 3}
-    Count: 0
+    Count: 5
   _defaultCapacity: 16
   _maxPoolSize: 128
 --- !u!4 &987382967

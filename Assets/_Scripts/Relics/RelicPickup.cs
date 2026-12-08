@@ -6,9 +6,6 @@ using UnityEngine.Events;
 
 namespace Turtinia.Relics
 {
-    // A relic lying in the world. Walk into the trigger and press Interact (F) to take it, like the MagicCircle.
-    // To keep it locked until the guards are defeated, leave this object inactive in the scene and activate it
-    // from GuardGroup.OnCleared. The collider on this object must be a trigger.
     public class RelicPickup : MonoBehaviour, IInteractable
     {
         [SerializeField] private RelicDefinition _relic;
@@ -68,7 +65,6 @@ namespace Turtinia.Relics
                 return;
             }
 
-            // If the player already owns it (for example after a retry), the pickup still counts as taken.
             inventory.TryObtain(_relic);
             _isObtained = true;
             _onObtained.Invoke();

@@ -5,11 +5,6 @@ using UnityEngine.Pool;
 
 namespace Turtinia.Pooling
 {
-    // One standard pool for prefabs that are created and destroyed often: the player's spell projectiles and
-    // enemies spawned by code. (Enemy and boss bullets are not GameObjects; the BulletManager pools those.)
-    // Use PoolManager.Spawn instead of Instantiate and PoolManager.Despawn instead of Destroy.
-    // Without a PoolManager in the scene both fall back to Instantiate and Destroy, so nothing breaks.
-    // Add one to a scene that is always loaded during gameplay (for example the Gameplay scene).
     public class PoolManager : MonoBehaviour
     {
         [Serializable]
@@ -23,9 +18,9 @@ namespace Turtinia.Pooling
 
         [Tooltip("Instances created at scene start, so the first spawns do not cause a hitch. Optional.")]
         [SerializeField] private PrewarmEntry[] _prewarm;
-        [Tooltip("Instances each pool keeps ready before it has to grow (placeholder, to tune).")]
+        [Tooltip("Instances each pool keeps ready before it has to grow.")]
         [SerializeField, Min(1)] private int _defaultCapacity = 16;
-        [Tooltip("Most idle instances each pool keeps. Extras are destroyed (placeholder, to tune).")]
+        [Tooltip("Most idle instances each pool keeps. Extras are destroyed.")]
         [SerializeField, Min(1)] private int _maxPoolSize = 128;
 
         private readonly Dictionary<GameObject, ObjectPool<GameObject>> _poolsByPrefab = new();
@@ -43,13 +38,10 @@ namespace Turtinia.Pooling
 
             Instance = this;
 
-            // Pooled objects are children of this object, so keep it neutral.
             transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
             transform.localScale = Vector3.one;
 
-            // Idle objects wait under a disabled holder. Anything under it is switched off without running
-            // its OnEnable or Awake, so for example an enemy's NavMeshAgent does not wake up at the origin.
-            var idleHolderObject = new GameObject("IdlePooledObjects");
+            GameObject idleHolderObject = new GameObject("IdlePooledObjects");
             idleHolderObject.SetActive(false);
             _idleHolder = idleHolderObject.transform;
             _idleHolder.SetParent(transform, false);
@@ -76,7 +68,6 @@ namespace Turtinia.Pooling
             }
         }
 
-        // Gets an instance of the prefab at the given pose and activates it.
         public static GameObject Spawn(GameObject prefab, Vector3 position, Quaternion rotation)
         {
             if (Instance == null)
@@ -87,14 +78,12 @@ namespace Turtinia.Pooling
             return Instance.SpawnFromPool(prefab, position, rotation);
         }
 
-        // Same, for a prefab given as one of its components. Returns that component on the instance.
         public static T Spawn<T>(T prefab, Vector3 position, Quaternion rotation) where T : Component
         {
             return Spawn(prefab.gameObject, position, rotation).GetComponent<T>();
         }
 
-        // Puts a spawned object back in its pool. Objects that did not come from a pool are destroyed.
-        // Safe to call more than once in a frame.
+
         public static void Despawn(GameObject instance)
         {
             if (instance == null) return;
@@ -109,7 +98,6 @@ namespace Turtinia.Pooling
             pooledObject.Pool.Release(instance);
         }
 
-        // Creates count idle instances of the prefab now.
         public void Prewarm(GameObject prefab, int count)
         {
             ObjectPool<GameObject> pool = GetOrCreatePool(prefab);
@@ -133,7 +121,6 @@ namespace Turtinia.Pooling
                 pooledObject.NotifyTakenFromPool();
             }
 
-            // Moving it under this active object is what switches it on, already in the right place.
             instance.transform.SetParent(transform, true);
             instance.SetActive(true);
             return instance;
@@ -180,7 +167,6 @@ namespace Turtinia.Pooling
                 pooledObject.IsWaitingInPool = true;
             }
 
-            // Moving it under the disabled holder is what switches it off.
             instance.transform.SetParent(_idleHolder, false);
         }
 
@@ -189,8 +175,7 @@ namespace Turtinia.Pooling
             if (_hasWarnedAboutMissingManager) return;
 
             _hasWarnedAboutMissingManager = true;
-            Debug.LogWarning("PoolManager: none in the scene, so Spawn uses Instantiate and Despawn uses Destroy. " +
-                             "Add a PoolManager to the Gameplay scene to enable pooling.");
+            Debug.LogWarning("PoolManager: Add a PoolManager to the Gameplay scene to enable pooling.");
         }
     }
 }

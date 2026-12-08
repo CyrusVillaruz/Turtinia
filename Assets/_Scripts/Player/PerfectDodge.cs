@@ -7,18 +7,14 @@ using UnityEngine;
 
 namespace Turtinia.Player
 {
-    // GDD: when a projectile comes within 5 units, a 0.15 s window opens. Dodging inside the window is a
-    // successful dodge: subtle effect, 1 s invulnerability, stamina refunded.
-    // The window opens each time a bullet comes into range, so a missed dodge does not leave the player
-    // without a window for the rest of the wave. A new arrival while the window is open restarts it.
     public class PerfectDodge : MonoBehaviour
     {
-        [Tooltip("GDD: a projectile this close opens the window, in units.")]
+        [Tooltip("A projectile this close opens the window, in units.")]
         [SerializeField] private float _triggerRange = 5f;
-        [Tooltip("GDD: how long the window stays open, in seconds.")]
+        [Tooltip("How long the window stays open in seconds.")]
         [SerializeField] private float _window = 0.15f;
         [SerializeField, Range(0f, 1f)] private float _refundFraction = 1f;
-        [Tooltip("GDD: invulnerability granted by a successful dodge, in seconds.")]
+        [Tooltip("Invulnerability granted by a successful dodge, in seconds.")]
         [SerializeField] private float _successInvulnerabilitySeconds = 1f;
 
         // TODO: Create perfect dodge channel for VFX when performing a perfect dodge.
@@ -31,10 +27,8 @@ namespace Turtinia.Player
         private float _windowEndsAt = float.NegativeInfinity;
         private float _windowOpenedAt = float.NegativeInfinity;
 
-        // Local version of event for InvulVisual to update material on perfect dodge.
         public event Action OnPerfectDodge;
 
-        // Read-only state, used by the debug overlay.
         public bool IsBulletInRange => _wasBulletInRange;
         public bool IsWindowOpen => Time.time <= _windowEndsAt;
         public float WindowSecondsLeft => Mathf.Max(0f, _windowEndsAt - Time.time);

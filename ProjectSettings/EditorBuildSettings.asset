@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Bootstrapper.unity
+    path: Assets/Scenes/Core/Bootstrapper.unity
     guid: 0eaede195ac6e7b4582768d9e81aa0cb
   - enabled: 1
     path: Assets/Scenes/Tutorial.unity
@@ -24,10 +24,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Extra Stage.unity
     guid: 2a033cd1f06947b4e97a6fc2c3491532
   - enabled: 1
-    path: Assets/Scenes/Gameplay.unity
+    path: Assets/Scenes/Core/Gameplay.unity
     guid: 8aae7fdfac38c9e4f840e616c7f8087f
   - enabled: 1
-    path: Assets/Scenes/HUD.unity
+    path: Assets/Scenes/Core/HUD.unity
     guid: d5674904da6633c4883e2b0847964bdc
   - enabled: 1
     path: Assets/Scenes/Stage2.unity
