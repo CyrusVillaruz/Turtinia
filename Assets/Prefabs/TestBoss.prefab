@@ -229,4 +229,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71913591844e4714b8ebea6a865688f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Turtinia.Debugging.BossDebugOverlay
-  _screenPosition: {x: 10, y: 10}
+  _screenPosition: {x: 750, y: 150}
